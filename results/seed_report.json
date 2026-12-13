@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "users": 100000,
+  "orders": 500000,
+  "batch_size": 5000,
+  "items": 1500755,
+  "sum_total_amount": "4656492814.78",
+  "mysql_insert_s": 288.6,
+  "mongo_insert_s": 27.8,
+  "total_s": 409.4,
+  "identical": true
+}

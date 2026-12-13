@@ -1,0 +1,3 @@
+Banco,Arquivos,SLOC,LLOC,Comentários,Funções,CC total,CC média,CC máxima
+MySQL,mysql_repository.py,184,96,5,15,43,2.87,11
+MongoDB,mongo_repository.py + ids.py,140,101,6,19,55,2.89,14

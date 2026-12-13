@@ -1,0 +1,93 @@
+{
+  "backend": "mysql",
+  "users": 100,
+  "trial": 19,
+  "duration_s": 180,
+  "ramp_s": 10,
+  "started": "2026-10-05T16:54:50",
+  "finished": "2026-10-05T16:58:25",
+  "locust": {
+    "DELETE /orders/[id]": {
+      "requests": 2321,
+      "failures": 0,
+      "avg_ms": 237.41865532255247,
+      "rps": 12.901018305816065,
+      "p50_ms": 20.0,
+      "p95_ms": 920.0,
+      "p99_ms": 4700.0,
+      "max_ms": 9100.603000028059
+    },
+    "GET /customers/[id]/orders": {
+      "requests": 11401,
+      "failures": 0,
+      "avg_ms": 27.622970152441592,
+      "rps": 63.371180398366626,
+      "p50_ms": 2.0,
+      "p95_ms": 7.0,
+      "p99_ms": 640.0,
+      "max_ms": 4458.383900113404
+    },
+    "GET /orders/[id]": {
+      "requests": 23017,
+      "failures": 0,
+      "avg_ms": 30.546871821214417,
+      "rps": 127.93741419429915,
+      "p50_ms": 4.0,
+      "p95_ms": 10.0,
+      "p99_ms": 800.0,
+      "max_ms": 4461.878899950534
+    },
+    "PATCH /orders/[id]/status": {
+      "requests": 3607,
+      "failures": 0,
+      "avg_ms": 260.92039068507836,
+      "rps": 20.049105139628843,
+      "p50_ms": 23.0,
+      "p95_ms": 1200.0,
+      "p99_ms": 5200.0,
+      "max_ms": 8991.241799900308
+    },
+    "POST /orders": {
+      "requests": 5586,
+      "failures": 0,
+      "avg_ms": 273.36660844949597,
+      "rps": 31.049154785130778,
+      "p50_ms": 25.0,
+      "p95_ms": 1400.0,
+      "p99_ms": 4700.0,
+      "max_ms": 9097.39589993842
+    },
+    "Aggregated": {
+      "requests": 45932,
+      "failures": 0,
+      "avg_ms": 87.89604751416192,
+      "rps": 255.30787282324147,
+      "p50_ms": 4.0,
+      "p95_ms": 260.0,
+      "p99_ms": 2700.0,
+      "max_ms": 9100.603000028059
+    }
+  },
+  "containers": {
+    "bench-api-mysql": {
+      "cpu_avg": 34.5,
+      "cpu_max": 65.4,
+      "mem_mib_max": 202.0,
+      "read_mib": 0.0,
+      "samples": 91
+    },
+    "bench-mysql": {
+      "cpu_avg": 19.6,
+      "cpu_max": 36.5,
+      "mem_mib_max": 1394.69,
+      "read_mib": 0.0,
+      "samples": 91
+    }
+  },
+  "requests_per_worker": {
+    "9": 30452,
+    "11": 940,
+    "10": 11649,
+    "8": 4412
+  }
+}

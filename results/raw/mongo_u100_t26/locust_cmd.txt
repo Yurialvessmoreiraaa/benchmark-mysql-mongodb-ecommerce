@@ -1,0 +1,1 @@
+C:\Projetos\benchmark-ecommerce\.venv\Scripts\python.exe -m locust -f load-tests/locustfile.py --headless -u 100 -r 10 -t 190s --host http://127.0.0.1:8002 --reset-stats --csv C:\Projetos\benchmark-ecommerce\results\raw\mongo_u100_t26\locust --only-summary

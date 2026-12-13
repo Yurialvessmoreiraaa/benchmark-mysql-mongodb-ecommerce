@@ -1,0 +1,11 @@
+data: 2026-10-05T07:38:55
+sistema: Windows-10-10.0.19045-SP0 | processador: Intel64 Family 6 Model 165 Stepping 3, GenuineIntel
+python: 3.12.10
+docker info: CPUs=12 RAM=8260128768 Server=29.8.1
+docker compose: 5.5.1
+locust: locust 2.46.6 from C:\Projetos\benchmark-ecommerce\.venv\Lib\site-packages\locust (Python 3.12.10)
+imagens: CONTAINER           REPOSITORY                      TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+bench-api-mongo     benchmark-ecommerce-api-mongo   latest              linux/amd64         5262574a7b74        283MB               7 minutes ago
+bench-api-mysql     benchmark-ecommerce-api-mysql   latest              linux/amd64         1386d3037237        283MB               7 minutes ago
+bench-mongo         mongo                           7.0                 linux/amd64         9854f7139445        1.18GB              2 weeks ago
+bench-mysql         mysql                           8.4                 linux/amd64         6ea90827b110        1.11GB              5 days ago

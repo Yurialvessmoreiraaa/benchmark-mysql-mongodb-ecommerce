@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Projetos\benchmark-ecommerce\load-tests\run_experiments.py", line 222, in main
+    s = run_one(backend, users, trial, args.duration, RAW / name)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projetos\benchmark-ecommerce\load-tests\run_experiments.py", line 164, in run_one
+    "locust": read_locust(outdir / "locust_stats.csv"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projetos\benchmark-ecommerce\load-tests\run_experiments.py", line 105, in read_locust
+    "p50_ms": float(r["50%"]), "p95_ms": float(r["95%"]),
+              ^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'N/A'

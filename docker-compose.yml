@@ -1,0 +1,111 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: bench-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ecommerce
+    command: >
+      --innodb-buffer-pool-size=4G
+      --innodb-flush-log-at-trx-commit=1
+      --max-connections=1000
+      --innodb-buffer-pool-instances=4
+      --innodb-buffer-pool-chunk-size=128M
+    ports: ["3306:3306"]
+    networks:
+      - bench_network
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 6G
+
+  mongodb:
+    image: mongo:7.0
+    container_name: bench-mongo
+    command: ["mongod", "--wiredTigerCacheSizeGB", "4"]
+    ports: ["27017:27017"]
+    networks:
+      - bench_network
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand('ping').ok\" | grep 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 6G
+
+  api-mysql:
+    build: ./api
+    container_name: bench-api-mysql
+    environment:
+      DB_BACKEND: mysql
+      MYSQL_HOST: mysql
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      WORKERS: "4"
+      POOL_SIZE: "100"
+      POOL_MIN: "10"
+    ports: ["8001:8000"]
+    networks:
+      - bench_network
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 2G
+
+  api-mongo:
+    build: ./api
+    container_name: bench-api-mongo
+    environment:
+      DB_BACKEND: mongo
+      MONGO_URI: mongodb://mongodb:27017
+      WORKERS: "4"
+      POOL_SIZE: "100"
+      POOL_MIN: "10"
+    ports: ["8002:8000"]
+    networks:
+      - bench_network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 2G
+
+networks:
+  bench_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  mongo_data:

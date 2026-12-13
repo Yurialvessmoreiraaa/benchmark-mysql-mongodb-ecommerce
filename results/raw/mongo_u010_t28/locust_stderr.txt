@@ -1,0 +1,29 @@
+[2026-10-06 23:43:36,064] DESKTOP-S3JOPFR/INFO/locust.main: Starting Locust 2.46.6
+[2026-10-06 23:43:36,067] DESKTOP-S3JOPFR/INFO/locust.main: Run time limit set to 190 seconds
+[2026-10-06 23:43:36,068] DESKTOP-S3JOPFR/INFO/locust.runners: Ramping to 10 users at a rate of 1.00 per second
+[2026-10-06 23:43:45,127] DESKTOP-S3JOPFR/INFO/locust.runners: All users spawned: {"ShopUser": 10} (10 total users)
+[2026-10-06 23:43:45,127] DESKTOP-S3JOPFR/INFO/locust.runners: Resetting stats
+
+[2026-10-06 23:46:45,457] DESKTOP-S3JOPFR/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-06 23:46:45,560] DESKTOP-S3JOPFR/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   DELETE /orders/[id]                                                              303     0(0.00%) |      8       3      62      6 |    1.68        0.00
+GET      GET /customers/[id]/orders                                                      1412     0(0.00%) |      4       1      14      3 |    7.83        0.00
+GET      GET /orders/[id]                                                                2892     0(0.00%) |      4       1      20      3 |   16.03        0.00
+PATCH    PATCH /orders/[id]/status                                                        474     0(0.00%) |      9       3      64      7 |    2.63        0.00
+POST     POST /orders                                                                     718     0(0.00%) |     12       5     112      9 |    3.98        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5799     0(0.00%) |      5       1     112      4 |   32.14        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+DELETE   DELETE /orders/[id]                                                                     6      7      9     10     12     13     45     54     63     63     63    303
+GET      GET /customers/[id]/orders                                                              3      4      5      6      9      9     10     10     14     14     14   1412
+GET      GET /orders/[id]                                                                        3      4      5      6      9     10     10     11     17     20     20   2892
+PATCH    PATCH /orders/[id]/status                                                               7      9     11     11     14     20     56     63     65     65     65    474
+POST     POST /orders                                                                            9     11     12     14     19     27     61     65    110    110    110    718
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              4      6      8      9     10     12     18     30     67    110    110   5799
+

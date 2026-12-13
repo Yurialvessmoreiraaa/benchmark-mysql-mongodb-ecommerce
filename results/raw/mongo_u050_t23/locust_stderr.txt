@@ -1,0 +1,33 @@
+[2026-10-05 19:15:12,796] DESKTOP-S3JOPFR/INFO/locust.main: Starting Locust 2.46.6
+[2026-10-05 19:15:12,799] DESKTOP-S3JOPFR/INFO/locust.main: Run time limit set to 190 seconds
+[2026-10-05 19:15:12,803] DESKTOP-S3JOPFR/INFO/locust.runners: Ramping to 50 users at a rate of 5.00 per second
+[2026-10-05 19:15:21,865] DESKTOP-S3JOPFR/INFO/locust.runners: All users spawned: {"ShopUser": 50} (50 total users)
+[2026-10-05 19:15:21,865] DESKTOP-S3JOPFR/INFO/locust.runners: Resetting stats
+
+[2026-10-05 19:15:58,145] DESKTOP-S3JOPFR/INFO/locust.runners: Ramping to 49 users at a rate of 100.00 per second
+[2026-10-05 19:15:58,339] DESKTOP-S3JOPFR/INFO/locust.runners: All users spawned: {"ShopUser": 49} (49 total users)
+[2026-10-05 19:15:58,339] DESKTOP-S3JOPFR/INFO/locust.runners: Resetting stats
+
+[2026-10-05 19:18:22,006] DESKTOP-S3JOPFR/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-05 19:18:22,126] DESKTOP-S3JOPFR/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   DELETE /orders/[id]                                                             1081     0(0.00%) |    140       3    3771      7 |    7.52        0.00
+GET      GET /customers/[id]/orders                                                      5177     0(0.00%) |      3       1     839      3 |   36.01        0.00
+GET      GET /orders/[id]                                                               10425     0(0.00%) |      3       1     825      3 |   72.51        0.00
+PATCH    PATCH /orders/[id]/status                                                       1645     0(0.00%) |    118       3    3914      8 |   11.44        0.00
+POST     POST /orders                                                                    2445     0(0.00%) |    138       3    4203     11 |   17.01        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     20773     0(0.00%) |     35       1    4203      3 |  144.48        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+DELETE   DELETE /orders/[id]                                                                     7     59    100    150    360    610   1200   2200   3700   3800   3800   1081
+GET      GET /customers/[id]/orders                                                              3      3      3      3      4      4      6      8    230    840    840   5177
+GET      GET /orders/[id]                                                                        3      3      3      3      4      5      6      9    290    790    830  10425
+PATCH    PATCH /orders/[id]/status                                                               8     60     99    130    310    510    920   1400   3800   3900   3900   1645
+POST     POST /orders                                                                           11     68    120    160    350    570   1000   1400   4200   4200   4200   2445
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              3      4      5      6     44    160    410    670   3600   4200   4200  20773
+
