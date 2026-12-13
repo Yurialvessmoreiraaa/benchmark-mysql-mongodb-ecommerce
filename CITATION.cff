@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Se voce usar este material, cite-o como abaixo."
+title: "Benchmark MySQL x MongoDB em uma aplicacao web de e-commerce"
+type: software
+authors:
+  - family-names: "Moreira"
+    given-names: "Yuri Alves"
+repository-code: "https://github.com/Yurialvessmoreiraaa/benchmark-mysql-mongodb-ecommerce"
+license: MIT
+version: "1.0"
+date-released: "2026-12-13"
+abstract: "Codigo, scripts de carga e dados brutos de 240 ensaios comparando MySQL 8.4 e MongoDB 7.0 em uma aplicacao web (FastAPI, Docker, Locust). Trabalho de graduacao, Sistemas de Informacao, UniRios."
+keywords:
+  - MySQL
+  - MongoDB
+  - benchmark
+  - desempenho

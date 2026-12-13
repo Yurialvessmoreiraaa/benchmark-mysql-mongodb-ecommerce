@@ -33,3 +33,10 @@ Containers: banco 4 CPUs/6 GB; API 4 CPUs/2 GB (4 workers uvicorn).
 
 ## Licenca
 MIT (codigo). Os dados sao sinteticos (gerados com Faker).
+## Ensaios complementares
+Em `results/extra/` estao os 10 ensaios de 500 usuarios executados em uma mesma sessao (5 por banco, ordem alternada)
+e a leitura dos contadores de travas do InnoDB (`Innodb_row_lock_waits` e `Innodb_row_lock_time`).
+O script e `load-tests/extra_tests.ps1`; o resumo esta em `results/extra/resumo.csv`.
+
+## Como citar
+Veja `CITATION.cff`.
